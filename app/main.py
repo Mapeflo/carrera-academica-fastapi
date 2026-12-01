@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.entrypoints.api.routers import auth_router, usuario_router, carrera_router
+from app.entrypoints.api.routers.auth import router as auth_router
+from app.entrypoints.api.routers.usuario_router import router as usuario_router
+from app.entrypoints.api.routers.carrera_router import router as carrera_router
 
 app = FastAPI(
     title="Carrera Académica API",
@@ -17,9 +19,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth_router.router, prefix="/api")
-app.include_router(usuario_router.router, prefix="/api")
-app.include_router(carrera_router.router, prefix="/api")
+app.include_router(auth_router, prefix="/api")
+app.include_router(usuario_router, prefix="/api")
+app.include_router(carrera_router, prefix="/api")
 
 @app.get("/")
 def root():
